@@ -38,8 +38,8 @@ const listJsonLd = {
         </header>
 
         <div class="case-studies-list">
-            {sorted.map((study, i) => (
-                <div class="reveal" style={`transition-delay: ${i * 0.08}s`}>
+            {sorted.map((study) => (
+                <div>
                     <CaseStudyCard
                         title={study.data.title}
                         subtitle={study.data.subtitle}

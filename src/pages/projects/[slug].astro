@@ -53,7 +53,7 @@ const articleJsonLd = {
       <a href="/projects" class="back-link">&larr; Back to Projects</a>
     </div>
 
-    <header class="project-header reveal">
+    <header class="project-header">
       <div class="meta-row">
         <span>{project.data.projectType}</span>
         <span class="dot">&middot;</span>
@@ -68,7 +68,7 @@ const articleJsonLd = {
       </div>
     </header>
 
-    <div class="stats reveal">
+    <div class="stats">
       <div class="stat">
         <span class="label">Type</span>
         <span class="value">{project.data.projectType}</span>
@@ -101,7 +101,7 @@ const articleJsonLd = {
 
     {
       project.data.links && (
-        <div class="link-row reveal">
+        <div class="link-row">
           {project.data.links.demo && (
             <a
               href={project.data.links.demo}
@@ -135,14 +135,14 @@ const articleJsonLd = {
 
     {
       project.data.screenshots && project.data.screenshots.length > 0 && (
-        <div class="reveal">
+        <div>
           <h2 class="section-title">Screenshots</h2>
           <ScreenshotGallery items={project.data.screenshots} />
         </div>
       )
     }
 
-    <div class="content reveal">
+    <div class="content">
       <Content
         components={{ EmbedFrame, ScreenshotFigure, ScreenshotGallery }}
       />

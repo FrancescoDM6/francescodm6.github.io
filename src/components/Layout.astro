@@ -1,7 +1,5 @@
 ---
 import { site, social } from "../config";
-import { ViewTransitions } from "astro:transitions";
-import NodeNetwork from "./NodeNetwork.astro";
 
 export interface Props {
     title: string;
@@ -37,27 +35,13 @@ const currentUrl = Astro.site
         <meta name="twitter:description" content={description} />
 
         <title>{title}</title>
-        <ViewTransitions />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            rel="preload"
-            as="style"
-            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-        />
-        <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-            media="print"
-            onload="this.media='all'"
         />
-        <noscript>
-            <link
-                rel="stylesheet"
-                href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-            />
-        </noscript>
 
         <style>
             :root {
@@ -96,7 +80,6 @@ const currentUrl = Astro.site
                 --duration-fast: 150ms;
                 --duration-normal: 250ms;
                 --duration-slow: 400ms;
-                --duration-reveal: 600ms;
 
                 /* ── Radii ── */
                 --radius-sm: 5px;
@@ -133,26 +116,6 @@ const currentUrl = Astro.site
                 background: var(--background);
                 min-height: 100vh;
                 -webkit-font-smoothing: antialiased;
-            }
-
-            /* Subtle grid texture */
-            body::before {
-                content: "";
-                position: fixed;
-                inset: 0;
-                background-image:
-                    linear-gradient(
-                        rgba(175, 203, 207, 0.025) 1px,
-                        transparent 1px
-                    ),
-                    linear-gradient(
-                        90deg,
-                        rgba(175, 203, 207, 0.025) 1px,
-                        transparent 1px
-                    );
-                background-size: 64px 64px;
-                pointer-events: none;
-                z-index: 0;
             }
 
             .container {
@@ -208,6 +171,7 @@ const currentUrl = Astro.site
             }
 
             .nav-links a {
+                display: inline-block;
                 text-decoration: none;
                 color: var(--text-muted);
                 font-weight: 500;
@@ -242,45 +206,25 @@ const currentUrl = Astro.site
                 transform: translateY(-1px);
             }
 
-            /* Mobile */
-            .mobile-toggle {
-                display: none;
-                background: none;
-                border: 1px solid var(--border);
-                color: var(--text);
-                padding: 0.45rem 0.7rem;
-                border-radius: var(--radius-md);
-                cursor: pointer;
-                font-size: 1rem;
-            }
-
+            /* Keep navigation available without JavaScript at every width. */
             @media (max-width: 640px) {
-                .mobile-toggle {
-                    display: block;
+                header {
+                    position: static;
+                }
+
+                .navbar {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.75rem;
                 }
 
                 .nav-links {
-                    display: none;
-                    position: absolute;
-                    top: calc(100% + 0.5rem);
-                    left: 0;
-                    right: 0;
-                    background: rgba(26, 58, 65, 0.97);
-                    backdrop-filter: blur(16px);
-                    border: 1px solid var(--border);
-                    border-radius: var(--radius-lg);
-                    padding: 0.75rem;
-                    flex-direction: column;
+                    flex-wrap: wrap;
                     gap: 0.25rem;
-                    margin: 0 24px;
-                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
                 }
-                .nav-links.open {
-                    display: flex;
-                }
+
                 .nav-links a {
-                    width: 100%;
-                    text-align: center;
+                    padding: 0.65rem 0.75rem;
                 }
             }
 
@@ -336,38 +280,6 @@ const currentUrl = Astro.site
                 }
             }
 
-            /* ─── SCROLL REVEAL ─── */
-            .reveal {
-                opacity: 0;
-                transform: translateY(24px);
-                transition:
-                    opacity var(--duration-reveal) var(--ease-out-quad),
-                    transform var(--duration-reveal) var(--ease-out-expo);
-            }
-            .reveal[data-reveal="left"] {
-                transform: translateX(-24px);
-            }
-            .reveal[data-reveal="right"] {
-                transform: translateX(24px);
-            }
-            .reveal[data-reveal="fade"] {
-                transform: none;
-            }
-
-            .reveal.visible {
-                opacity: 1;
-                transform: translate(0);
-            }
-
-            /* Reduced motion: skip all reveal animations */
-            @media (prefers-reduced-motion: reduce) {
-                .reveal {
-                    opacity: 1;
-                    transform: none;
-                    transition: none;
-                }
-            }
-
             /* ─── SKIP LINK ─── */
             .skip-link {
                 position: absolute;
@@ -387,35 +299,51 @@ const currentUrl = Astro.site
                 top: var(--space-md);
             }
 
-            /* ─── GLOBAL FOCUS ─── */
+        </style>
+        <style is:global>
+            /* Leave room for the desktop sticky header when following anchors. */
+            [id] {
+                scroll-margin-top: 6rem;
+            }
+
             :focus-visible {
                 outline: 2px solid var(--primary);
                 outline-offset: 3px;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto !important;
+                }
+
+                *, *::before, *::after {
+                    animation: none !important;
+                    transition: none !important;
+                }
+
+                a:hover, a:active, button:hover, button:active {
+                    transform: none !important;
+                }
             }
         </style>
     </head>
     <body>
         <a href="#main-content" class="skip-link">Skip to content</a>
-        <NodeNetwork />
         <header>
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Primary">
                 <a href="/" class="logo">{site.logo}<span>.</span></a>
-                <button
-                    class="mobile-toggle"
-                    aria-label="Toggle navigation"
-                    onclick="document.getElementById('nav').classList.toggle('open')"
-                    >&#9776;</button
-                >
-                <ul class="nav-links" id="nav">
+                <ul class="nav-links">
                     <li>
                         <a
                             href="/"
+                            aria-current={currentPath === "/" ? "page" : undefined}
                             class:list={[{ active: currentPath === "/" }]}
                             >Home</a>
                     </li>
                     <li>
                         <a
                             href="/work"
+                            aria-current={currentPath.startsWith("/work") ? "page" : undefined}
                             class:list={[
                                 { active: currentPath.startsWith("/work") },
                             ]}>Work</a>
@@ -423,6 +351,7 @@ const currentUrl = Astro.site
                     <li>
                         <a
                             href="/projects"
+                            aria-current={currentPath.startsWith("/projects") ? "page" : undefined}
                             class:list={[
                                 { active: currentPath.startsWith("/projects") },
                             ]}>Projects</a>
@@ -430,6 +359,7 @@ const currentUrl = Astro.site
                     <li>
                         <a
                             href="/blog"
+                            aria-current={currentPath.startsWith("/blog") ? "page" : undefined}
                             class:list={[
                                 { active: currentPath.startsWith("/blog") },
                             ]}>Blog</a>
@@ -439,7 +369,7 @@ const currentUrl = Astro.site
             </nav>
         </header>
 
-        <main id="main-content">
+        <main id="main-content" tabindex="-1">
             <div class="container">
                 <slot />
             </div>
@@ -466,87 +396,6 @@ const currentUrl = Astro.site
             </div>
         </footer>
 
-        <script>
-            let revealObserver: IntersectionObserver | null = null;
-
-            function initReveals() {
-                const prefersReduced = window.matchMedia(
-                    "(prefers-reduced-motion: reduce)",
-                ).matches;
-
-                revealObserver?.disconnect();
-                revealObserver = null;
-
-                document.querySelectorAll(".reveal").forEach((el, i) => {
-                    if (prefersReduced) {
-                        el.classList.add("visible");
-                        return;
-                    }
-
-                    // Support data-reveal-delay for explicit timing, or auto-stagger
-                    const delay = el.getAttribute("data-reveal-delay");
-                    if (delay) {
-                        (el as HTMLElement).style.transitionDelay =
-                            `${delay}ms`;
-                    }
-                });
-
-                if (prefersReduced) return;
-
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add("visible");
-                                observer.unobserve(entry.target);
-                            }
-                        });
-                    },
-                    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
-                );
-
-                document
-                    .querySelectorAll(".reveal:not(.visible)")
-                    .forEach((el) => observer.observe(el));
-                revealObserver = observer;
-            }
-
-            function cleanupRevealObserver() {
-                revealObserver?.disconnect();
-                revealObserver = null;
-            }
-
-            // Run on initial load and on View Transition navigations
-            initReveals();
-
-            if (
-                !(window as Window & { __hasRevealPageLoadListener?: boolean })
-                    .__hasRevealPageLoadListener
-            ) {
-                document.addEventListener("astro:page-load", initReveals);
-                (
-                    window as Window & { __hasRevealPageLoadListener?: boolean }
-                ).__hasRevealPageLoadListener = true;
-            }
-
-            if (
-                !(
-                    window as Window & {
-                        __hasRevealBeforeSwapListener?: boolean;
-                    }
-                ).__hasRevealBeforeSwapListener
-            ) {
-                document.addEventListener(
-                    "astro:before-swap",
-                    cleanupRevealObserver,
-                );
-                (
-                    window as Window & {
-                        __hasRevealBeforeSwapListener?: boolean;
-                    }
-                ).__hasRevealBeforeSwapListener = true;
-            }
-        </script>
     </body>
 </html>
 

@@ -2,6 +2,21 @@
 
 Personal portfolio built with Astro.
 
+## Local checks and deployment
+
+Use Node.js 22 (matching CI), then run:
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run preview
+```
+
+`check` validates Astro and TypeScript source. Pull requests and pushes to
+`main` must pass checks and the production build. Only successful builds on
+`main` deploy to GitHub Pages; newer runs cancel superseded runs.
+
 ## LLM context files
 
 The project generates two machine-readable files in `public/`:
@@ -19,7 +34,7 @@ npm run generate:llms
 
 This command regenerates **both** `llms.txt` and `llms-full.txt`, and it is also wired into `prebuild`, so `npm run build` keeps both files in sync automatically.
 
-## Making it adaptable as you add more content
+## Making it adaptable as more content is added
 
 The generator is intentionally config-driven.
 

@@ -55,7 +55,7 @@ const updatedLabel = formatDate(study.data.updatedAt, study.data.locale);
         </div>
 
         <!-- Header -->
-        <header class="study-header reveal">
+        <header class="study-header">
             <div class="study-meta">
                 <span class="company">{study.data.company}</span>
                 <span class="dot">&middot;</span>
@@ -73,7 +73,7 @@ const updatedLabel = formatDate(study.data.updatedAt, study.data.locale);
         </header>
 
         <!-- Stats row -->
-        <div class="study-stats reveal">
+        <div class="study-stats">
             <div class="stat-item">
                 <span class="stat-label">Role</span>
                 <span class="stat-value">{study.data.role}</span>
@@ -115,7 +115,7 @@ const updatedLabel = formatDate(study.data.updatedAt, study.data.locale);
         <!-- Key outcomes -->
         {
             study.data.outcomes && study.data.outcomes.length > 0 && (
-                <div class="outcomes-block reveal">
+                <div class="outcomes-block">
                     <h2 class="outcomes-heading">Key outcomes</h2>
                     <ul class="outcomes-list">
                         {study.data.outcomes.map((outcome) => (
@@ -128,14 +128,14 @@ const updatedLabel = formatDate(study.data.updatedAt, study.data.locale);
 
         {
             study.data.screenshots && study.data.screenshots.length > 0 && (
-                <div class="reveal">
+                <div>
                     <h2 class="section-title">Screenshots</h2>
                     <ScreenshotGallery items={study.data.screenshots} />
                 </div>
             )
         }
         <!-- Main content -->
-        <div class="study-content reveal">
+        <div class="study-content">
             <Content
                 components={{
                     EmbedFrame,

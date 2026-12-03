@@ -50,7 +50,7 @@ const articleJsonLd = {
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
     </div>
 
-    <header class="post-header reveal">
+    <header class="post-header">
       <div class="meta-row">
         {publishedLabel && <span>{publishedLabel}</span>}
         {
@@ -83,7 +83,7 @@ const articleJsonLd = {
 
     {
       (updatedLabel || post.data.status) && (
-        <div class="status-row reveal">
+        <div class="status-row">
           {updatedLabel && (
             <>
               <span>Updated: {updatedLabel}</span>
@@ -97,14 +97,14 @@ const articleJsonLd = {
 
     {
       post.data.screenshots && post.data.screenshots.length > 0 && (
-        <div class="reveal">
+        <div>
           <h2 class="section-title">Screenshots</h2>
           <ScreenshotGallery items={post.data.screenshots} />
         </div>
       )
     }
 
-    <div class="content reveal">
+    <div class="content">
       <Content
         components={{ EmbedFrame, ScreenshotFigure, ScreenshotGallery }}
       />
