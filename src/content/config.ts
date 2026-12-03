@@ -37,6 +37,10 @@ const projectsCollection = defineCollection({
   type: 'content',
   schema: baseContentSchema.extend({
     timeline: z.string(),
+    role: z.string().optional(),
+    outcomes: z.array(z.string()).optional(),
+    // Featured projects also appear in "Selected work" on the home page.
+    featured: z.boolean().default(false),
     stack: z.array(z.string()).default([]),
     projectType: z
       .enum(['personal', 'professional', 'academic', 'open-source'])

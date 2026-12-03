@@ -1,5 +1,7 @@
 ---
+import { getImage } from "astro:assets";
 import { site, social } from "../config";
+import { headshot } from "../utils/headshot";
 
 export interface Props {
     title: string;
@@ -12,6 +14,23 @@ const currentYear = new Date().getFullYear();
 const currentUrl = Astro.site
     ? new URL(`${Astro.url.pathname}${Astro.url.search}`, Astro.site).toString()
     : Astro.url.toString();
+
+// Square, centre-cropped JPEG of the headshot for link previews. JPEG because
+// some link-preview crawlers still reject WebP. Scrapers need an absolute URL.
+const socialImage = headshot
+    ? await getImage({
+          src: headshot,
+          width: 1200,
+          height: 1200,
+          fit: "cover",
+          format: "jpg",
+      })
+    : undefined;
+const socialImageUrl =
+    socialImage && Astro.site
+        ? new URL(socialImage.src, Astro.site).toString()
+        : undefined;
+const socialImageAlt = `Portrait of ${site.name}`;
 ---
 
 <!doctype html>
@@ -28,11 +47,15 @@ const currentUrl = Astro.site
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={currentUrl} />
+        {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+        {socialImageUrl && <meta property="og:image:alt" content={socialImageAlt} />}
 
-        <!-- Twitter -->
-        <meta name="twitter:card" content="summary_large_image" />
+        <!-- Twitter: "summary" = square thumbnail, which suits a headshot -->
+        <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
+        {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+        {socialImageUrl && <meta name="twitter:image:alt" content={socialImageAlt} />}
 
         <title>{title}</title>
 
@@ -233,6 +256,9 @@ const currentUrl = Astro.site
                 padding: 2rem 0;
                 position: relative;
                 z-index: 1;
+                /* Decorations (e.g. the hero graph) may bleed past the
+                   container; clip at the viewport edge, not with scrollbars. */
+                overflow-x: clip;
             }
 
             /* ─── FOOTER ─── */

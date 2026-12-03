@@ -1,30 +1,47 @@
 ---
 import Layout from "../components/Layout.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { site, social } from "../config";
+import { headshot } from "../utils/headshot";
+import RadiatingGraph from "../components/RadiatingGraph.astro";
 
 const allCaseStudies = await getCollection("case-studies");
 const sorted = allCaseStudies
     .filter((study) => study.data.status === "published")
     .sort((a, b) => a.data.order - b.data.order);
 
+const allProjects = await getCollection("projects");
+const featuredProjects = allProjects
+    .filter((project) => project.data.status === "published" && project.data.featured)
+    .sort((a, b) => a.data.order - b.data.order);
+
+const selectedWork = [
+    ...sorted.map((study) => ({ entry: study, path: `/work/${study.slug}` })),
+    ...featuredProjects.map((project) => ({
+        entry: project,
+        path: `/projects/${project.slug}`,
+    })),
+];
+
 const caseStudiesJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: sorted.map((study, index) => ({
+    itemListElement: selectedWork.map(({ entry, path }, index) => ({
         "@type": "ListItem",
         position: index + 1,
         item: {
             "@type": "CreativeWork",
-            "@id": study.data.id ?? study.slug,
-            url: `${site.url}/work/${study.slug}`,
-            name: study.data.title,
-            abstract: study.data.summary ?? study.data.subtitle,
-            inLanguage: study.data.locale,
-            datePublished: study.data.publishedAt?.toISOString(),
-            dateModified: study.data.updatedAt?.toISOString(),
-            keywords: study.data.keywords ?? study.data.tags,
+            "@id": entry.data.id ?? entry.slug,
+            url: `${site.url}${path}`,
+            name: entry.data.title,
+            abstract: entry.data.summary ?? entry.data.subtitle,
+            inLanguage: entry.data.locale,
+            datePublished: entry.data.publishedAt?.toISOString(),
+            dateModified: entry.data.updatedAt?.toISOString(),
+            keywords: entry.data.keywords ?? entry.data.tags,
         },
     })),
 };
@@ -32,27 +49,37 @@ const caseStudiesJsonLd = {
 
 <Layout title={`${site.name} — Product Ops & BI`}>
     <!-- ─── HERO ─── -->
-    <section class="hero">
-        <div class="hero-eyebrow">
+    <section class:list={["hero", { "has-photo": headshot }]}>
+        {
+            headshot && (
+                <div class="hero-photo">
+                    <RadiatingGraph />
+                    <Image
+                        src={headshot}
+                        alt={`Portrait of ${site.name}`}
+                        widths={[240, 480]}
+                        sizes="(max-width: 768px) 120px, 240px"
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                </div>
+            )
+        }
+
+        <div class="hero-text">
+        <!-- <div class="hero-eyebrow">
             <span class="status-dot"></span>
             <span>Open to 2026 co-op / internship</span>
-        </div>
+        </div> -->
 
         <h1 class="hero-name">{site.name}</h1>
 
         <div class="hero-bio">
             <p>
-                MS in AI candidate at Northeastern. This past summer I
-                implemented Salesforce Agentforce for a battery retailer in
-                Latin America, designing the agent architecture and automation
-                stack while keeping engineering and client stakeholders
-                synchronized across languages and time zones.
-            </p>
-            <p>
-                I'm targeting 2026 roles in <strong>Product Operations</strong> and
-                <strong>Business Intelligence</strong>, where translating
-                between technical details and business reality is the actual
-                job.
+                Hi, I'm Francesco, a computer science and game development 
+                graduate currently pursuing a master's in artificial intelligence at 
+                Northeastern University. I'm interested in systems, technology, and 
+                the intersection of technical and creative work.
             </p>
         </div>
 
@@ -67,6 +94,7 @@ const caseStudiesJsonLd = {
             <span>Process documentation</span>
             <span>Data analysis</span>
         </div>
+        </div>
     </section>
 
     <!-- ─── SELECTED WORK ─── -->
@@ -75,7 +103,7 @@ const caseStudiesJsonLd = {
             <div>
                 <h2>Selected work</h2>
                 <p class="section-sub">
-                    Case studies — context, decisions, outcomes.
+                    Case studies and projects
                 </p>
             </div>
             <a href="/work" class="view-all">All work &rarr;</a>
@@ -99,6 +127,20 @@ const caseStudiesJsonLd = {
                     />
                 ))
             }
+            {
+                featuredProjects.map((project) => (
+                    <ProjectCard
+                        title={project.data.title}
+                        subtitle={project.data.subtitle}
+                        summary={project.data.summary}
+                        timeline={project.data.timeline}
+                        tags={project.data.tags}
+                        stack={project.data.stack}
+                        projectType={project.data.projectType}
+                        slug={project.slug}
+                    />
+                ))
+            }
         </div>
     </section>
 
@@ -112,15 +154,14 @@ const caseStudiesJsonLd = {
                     &middot; 2027
                 </p>
                 <p class="about-sub">
-                    BS Computer Science + BS Interactive Media & Game Design
+                    BS Computer Science + BS Interactive Media & Game Development
                     &middot; WPI
                 </p>
             </div>
             <div class="about-block">
                 <span class="about-label">Currently</span>
                 <p>
-                    Building an AI assistant platform for a family distribution
-                    business across WhatsApp and phone channels.
+                    Focusing on completing my MS in AI
                 </p>
             </div>
             <!-- <div class="about-block">
@@ -135,7 +176,7 @@ const caseStudiesJsonLd = {
         <div class="contact-inner">
             <h2>Let's talk</h2>
             <p>
-                Looking for a 2026 co-op or internship where I can bring both
+                Looking for a 2027 co-op where I can bring both
                 analytical rigor and cross-functional judgment. Reach out if
                 that sounds useful.
             </p>
@@ -179,6 +220,44 @@ const caseStudiesJsonLd = {
     .hero {
         padding: 4rem 0 5rem;
         max-width: 720px;
+    }
+
+    /* With a photo: text left, portrait right; stacks on small screens. */
+    .hero.has-photo {
+        max-width: none;
+        display: grid;
+        grid-template-columns: minmax(0, 720px) auto;
+        grid-template-areas: "text photo";
+        justify-content: space-between;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    .hero-text {
+        grid-area: text;
+        /* Sit above the radiating graph, which extends under this column. */
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-photo {
+        --photo-size: 240px;
+        grid-area: photo;
+        /* Shrink-wrap the portrait so the graph centres on the photo itself. */
+        position: relative;
+        width: fit-content;
+    }
+
+    .hero-photo img {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: var(--photo-size);
+        height: var(--photo-size);
+        object-fit: cover;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 0 0 6px var(--card-bg);
     }
 
     .hero-eyebrow {
@@ -476,6 +555,16 @@ const caseStudiesJsonLd = {
     @media (max-width: 768px) {
         .hero {
             padding: 3rem 0 4rem;
+        }
+        .hero.has-photo {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "photo"
+                "text";
+            gap: 1.75rem;
+        }
+        .hero-photo {
+            --photo-size: 120px;
         }
         .hero-name {
             font-size: 2.5rem;

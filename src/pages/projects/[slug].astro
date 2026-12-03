@@ -73,6 +73,14 @@ const articleJsonLd = {
         <span class="label">Type</span>
         <span class="value">{project.data.projectType}</span>
       </div>
+      {
+        project.data.role && (
+          <div class="stat">
+            <span class="label">Role</span>
+            <span class="value">{project.data.role}</span>
+          </div>
+        )
+      }
       <div class="stat">
         <span class="label">Timeline</span>
         <span class="value">{project.data.timeline}</span>
@@ -129,6 +137,17 @@ const articleJsonLd = {
               Documentation
             </a>
           )}
+        </div>
+      )
+    }
+
+    {
+      project.data.outcomes && project.data.outcomes.length > 0 && (
+        <div class="outcomes-block">
+          <h2 class="section-title">Key outcomes</h2>
+          <ul class="outcomes-list">
+            {project.data.outcomes.map((outcome) => <li>{outcome}</li>)}
+          </ul>
         </div>
       )
     }
@@ -279,6 +298,37 @@ const articleJsonLd = {
   .link-row a:hover {
     border-color: var(--primary);
     color: var(--primary);
+  }
+
+  .outcomes-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  .outcomes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .outcomes-list li {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    padding-left: 1.4rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .outcomes-list li::before {
+    content: "\2197";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-size: 0.82rem;
   }
 
   .section-title {

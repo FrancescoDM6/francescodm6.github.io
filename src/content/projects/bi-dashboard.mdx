@@ -4,9 +4,14 @@ slug: "bi-dashboard"
 title: "Steam Indie Market Intelligence"
 subtitle: "A full-stack BI project mapping 32,000+ indie games to find where player demand exceeds supply — and where it doesn't."
 summary: "Built an end-to-end analytics pipeline (Python → PostgreSQL → Tableau) to identify underserved niches in Steam's indie game market using retention, saturation, and ownership data across 32,707 games from 2022–2026."
-company: "Personal Project"
+projectType: "personal"
 role: "BI Analyst / Data Engineer"
 timeline: "2025–2026"
+featured: true
+stack: ["Python", "PostgreSQL", "Tableau Public", "pandas", "Steam APIs"]
+links:
+  repository: "https://github.com/francescodm6/steam-bi-dashboard"
+  demo: "https://public.tableau.com/views/SteamIndieInsights/Dashboard1"
 status: "published"
 locale: "en-US"
 publishedAt: "2026-03-31"
@@ -18,7 +23,7 @@ outcomes:
   - "Built a two-schema PostgreSQL analytical layer computing retention, saturation, and opportunity scores across 10,000+ tag pair combinations"
   - "Identified structural pattern: idle, sports sim, and card game mechanics consistently deliver 3–5x the median retention rate despite low market supply"
   - "Validated model against known market outcomes — Vampire Survivors (50.7% retention, 7.5M owners) and Lethal Company (strong retention, top 0.1% ownership) score as predicted"
-order: 2
+order: 1
 ---
 
 import TableauEmbed from '../../components/content/TableauEmbed.astro';

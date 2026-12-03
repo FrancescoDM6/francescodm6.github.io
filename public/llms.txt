@@ -10,7 +10,7 @@ Key pages:
 - Projects: https://francescodm6.github.io/projects
 - Blog: https://francescodm6.github.io/blog
 - Case study: Implementing Salesforce Agentforce for a LATAM Battery Retailer - https://francescodm6.github.io/work/skyblux-agentforce
-- Case study: Steam Indie Market Intelligence - https://francescodm6.github.io/work/bi-dashboard
+- Project: Steam Indie Market Intelligence - https://francescodm6.github.io/projects/bi-dashboard
 
 Machine-readable resources:
 - LLM index (this file): https://francescodm6.github.io/llms.txt
