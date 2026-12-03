@@ -11,6 +11,9 @@ Key pages:
 - Blog: https://francescodm6.github.io/blog
 - Case study: Implementing Salesforce Agentforce for a LATAM Battery Retailer - https://francescodm6.github.io/work/skyblux-agentforce
 - Project: Steam Indie Market Intelligence - https://francescodm6.github.io/projects/bi-dashboard
+- Project: Control Assistance for Latency in Cloud Racing Games - https://francescodm6.github.io/projects/cloud-racing-latency-mqp
+- Project: A Living Color: Indigo Dyeing in Contemporary Japan - https://francescodm6.github.io/projects/kyoaizome-iqp
+- Project: Wayfinding & Service Requests for Brigham and Women's Hospital - https://francescodm6.github.io/projects/bwh-operations-app
 
 Machine-readable resources:
 - LLM index (this file): https://francescodm6.github.io/llms.txt

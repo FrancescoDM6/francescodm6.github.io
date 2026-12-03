@@ -14,3 +14,41 @@ key outcomes:
 - Identified structural pattern: idle, sports sim, and card game mechanics consistently deliver 3–5x the median retention rate despite low market supply
 - Validated model against known market outcomes — Vampire Survivors (50.7% retention, 7.5M owners) and Lethal Company (strong retention, top 0.1% ownership) score as predicted
 source URL: https://francescodm6.github.io/projects/bi-dashboard
+
+## Control Assistance for Latency in Cloud Racing Games
+title: Control Assistance for Latency in Cloud Racing Games
+summary: Can a game quietly steer for you when the network lags? A 28-person user study says yes, and finds the sweet spot. Cloud gaming runs the game on a remote server and streams the video back, so every steering input has to make a round trip over the network. In a fast racing game, even 100 ms of delay means you're always correcting for where the car was.
+role: academic
+company: academic
+timeline: 2024-2025
+key outcomes:
+- Ran a 28-participant within-subjects user study (4 latency levels × 4 assistance levels, Latin-square ordered)
+- Average player win rate rose from 9.25% with no assistance to 37.5% at the strongest assistance setting
+- Under the worst lag (225 ms), players won 0 of 56 unassisted races versus 8 of 56 with moderate assistance
+- Race times improved by up to 33% (about 10 seconds) under lag; moderate assistance gave the best overall balance
+source URL: https://francescodm6.github.io/projects/cloud-racing-latency-mqp
+
+## A Living Color: Indigo Dyeing in Contemporary Japan
+title: A Living Color: Indigo Dyeing in Contemporary Japan
+summary: Fieldwork in Kyoto and Tokushima with the artisans keeping aizome, traditional Japanese indigo dyeing, alive. Aizome is one of the oldest dyeing traditions in Japan: fermented indigo leaves, wood ash and patience. It is also a craft many people assume is fading. Our sponsor, Jennifer Teeter of Kyoto Seika University, asked our team to understand where it actually stands today, and how the people still practicing it could be better connected to each other and to newcomers.
+role: academic
+company: academic
+timeline: Aug-Dec 2023
+key outcomes:
+- Interviewed artisans, farmers, storekeepers and art students across 17 sites in Kyoto, Tokushima, Okayama and Mie
+- Built the project's WordPress site (stories, interactive map, gallery) as a shared home for the research
+- Mapped the indigo community around Kyoto and started an Instagram account, both handed on to future project teams
+source URL: https://francescodm6.github.io/projects/kyoaizome-iqp
+
+## Wayfinding & Service Requests for Brigham and Women's Hospital
+title: Wayfinding & Service Requests for Brigham and Women's Hospital
+summary: A 10-person Agile team building a hospital navigation and service-request web app, and the documentation that made it usable. Brigham and Women's Hospital is a large, sprawling campus. In WPI's software engineering course (CS 3733), our team, Olive Ouroboros, built a web app to help visitors find their way around and help staff request services. Ten of us worked through 5 Agile sprints, with a backlog of more than 200 user stories.
+role: academic
+company: academic
+timeline: Feb–May 2024
+key outcomes:
+- Built the service-request features and managed the database for a hospital wayfinding web app
+- Wrote the team's user manual end to end, plus the technical report, across 5 Agile sprints
+- Contributed to a shared backlog of 200+ user stories
+- Deployed on AWS with Docker (React/TypeScript, Express, Prisma, PostgreSQL)
+source URL: https://francescodm6.github.io/projects/bwh-operations-app

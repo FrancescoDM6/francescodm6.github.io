@@ -84,6 +84,11 @@ const socialImageAlt = `Portrait of ${site.name}`;
                 --surface-glow: rgba(45, 212, 190, 0.06);
                 --surface-accent: rgba(124, 110, 169, 0.06);
 
+                /* ── Links (in-text) ── */
+                --link: var(--primary); /* brand teal: clearly distinct from body text */
+                --link-underline: rgba(45, 212, 190, 0.55);
+                --link-hover: #7eeadb; /* lighter teal on hover */
+
                 /* ── Status ── */
                 --status-green: #4ade80;
                 --status-green-glow: rgba(74, 222, 128, 0.45);
@@ -327,6 +332,24 @@ const socialImageAlt = `Portrait of ${site.name}`;
 
         </style>
         <style is:global>
+            /* Default link look. Element-level specificity, so any component
+               that styles its own links (nav, cards, buttons) still wins. */
+            a {
+                color: var(--link);
+                text-decoration-line: underline;
+                text-decoration-color: var(--link-underline);
+                text-decoration-thickness: 1.5px;
+                text-underline-offset: 0.2em;
+                transition:
+                    color var(--duration-fast) ease,
+                    text-decoration-color var(--duration-fast) ease;
+            }
+
+            a:hover {
+                color: var(--link-hover);
+                text-decoration-color: currentColor;
+            }
+
             /* Leave room for the desktop sticky header when following anchors. */
             [id] {
                 scroll-margin-top: 6rem;

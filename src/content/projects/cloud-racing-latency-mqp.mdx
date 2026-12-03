@@ -1,0 +1,89 @@
+---
+id: "cloud-racing-latency-mqp"
+slug: "cloud-racing-latency-mqp"
+title: "Control Assistance for Latency in Cloud Racing Games"
+subtitle: "Can a game quietly steer for you when the network lags? A 28-person user study says yes, and finds the sweet spot."
+summary: "WPI Major Qualifying Project: we added partial AI steering assistance to an open-source racing game, injected controlled input latency, and ran a 28-participant user study. Assistance raised average win rate from 9% to 38% and cut race times by up to a third under lag."
+projectType: "academic"
+role: "Co-researcher (data analysis & visualization lead)"
+timeline: "2024-2025"
+featured: false
+stack: ["Python", "PID control", "Dust Racing 2D", "EVLag", "User study design"]
+links:
+  repository: "https://github.com/FrancescoDM6/CloudGameLatencyMQP"
+  documentation: "https://web.cs.wpi.edu/~claypool/mqp/driving-assist-25/final-report.pdf"
+status: "published"
+locale: "en-US"
+tags: ["Research", "Data Analysis", "Game Development", "User Study", "Cloud Gaming"]
+keywords: ["cloud gaming latency", "latency compensation", "control assistance", "racing game", "user study", "quality of experience", "wpi mqp"]
+outcomes:
+  - "Ran a 28-participant within-subjects user study (4 latency levels × 4 assistance levels, Latin-square ordered)"
+  - "Average player win rate rose from 9.25% with no assistance to 37.5% at the strongest assistance setting"
+  - "Under the worst lag (225 ms), players won 0 of 56 unassisted races versus 8 of 56 with moderate assistance"
+  - "Race times improved by up to 33% (about 10 seconds) under lag; moderate assistance gave the best overall balance"
+order: 2
+---
+
+import ScreenshotFigure from '../../components/content/ScreenshotFigure.astro';
+
+## The question
+
+Cloud gaming runs the game on a remote server and streams the video back, so every steering input has to make a round trip over the network. In a fast racing game, even 100 ms of delay means you're always correcting for where the car *was*.
+
+The usual fixes try to hide or predict latency. We asked a different question: **what if the game simply helped you steer, a little, while you're lagging — and would players actually like that?**
+
+<ScreenshotFigure
+  src="/images/projects/cloud-racing-latency-mqp/gameplay.webp"
+  alt="Top-down view of two cars racing on an asphalt track in Dust Racing 2D"
+  caption="The testbed: a modified build of the open-source game Dust Racing 2D, player versus one AI car."
+/>
+
+## What we built
+
+- **Control assistance.** A PID controller that nudges the player's car toward the next point on the racing line, correcting steering, braking and acceleration. Applying it continuously took the game away from the player, so we made it fire only on some ticks: 0, 1, 2 or 3 out of every 10 (each tick is 30 ms). Small, ideally unnoticeable corrections.
+- **Controlled latency.** The EVLag tool adds real input delay at the device level. We tested 0, 75, 150 and 225 ms.
+- **Bot simulations first.** AI-vs-AI races across lag and assistance settings told us which strengths were worth putting in front of people.
+- **A scripted testbed.** Python scripts launched each round with the right lag and assistance values, closed the game when the race ended, opened the post-race survey, and moved on to the next round once it was submitted.
+
+## The study
+
+28 participants each raced 20 rounds, with conditions ordered by a Latin square so learning effects didn't pile up on any one setting. Control rounds (no lag, no assistance) were repeated through the session to measure how much players improved on their own. After every race, players rated steering and responsiveness and said whether they'd play that round again.
+
+## What we found
+
+Latency hurt everything; assistance won most of it back.
+
+<ScreenshotFigure
+  src="/images/projects/cloud-racing-latency-mqp/finish-time-vs-lag.webp"
+  alt="Line chart of finish time versus lag for four assistance levels; the no-assistance line climbs steeply while assisted lines stay flat"
+  caption="Finish time vs. lag. Without assistance (teal) times climb as lag grows; with assistance they stay close to the no-lag baseline."
+/>
+
+<ScreenshotFigure
+  src="/images/projects/cloud-racing-latency-mqp/win-rate-heatmap.webp"
+  alt="Heat map of player win rate by lag and assistance level, darker at low lag and higher assistance"
+  caption="Win rate by lag and assistance. At 225 ms with no assistance, players won none of 56 races."
+/>
+
+- **Performance:** average win rate went from 9.25% unassisted to 37.5% at the strongest setting, and assisted players spent far less time off the track.
+- **The sweet spot:** moderate assistance (2 of 10 ticks) gave the best win rates at 75 ms and 225 ms. A middle strength, not too weak and not too strong, had the best overall impact on players.
+- **Experience:** perceived responsiveness fell from 4.12 to 2.68 out of 5 between 0 and 225 ms of lag, and assistance pulled ratings for steering, responsiveness and "would play again" back up.
+- **A surprise:** assisted players crashed into the AI car *more*. Our read: assistance kept them close enough to actually race it.
+
+<ScreenshotFigure
+  src="/images/projects/cloud-racing-latency-mqp/responsiveness-heatmap.webp"
+  alt="Heat map of mean responsiveness ratings by lag and assistance level"
+  caption="Mean responsiveness rating (1–5) by lag and assistance."
+/>
+
+## What I did
+
+This was a three-person team (with Jesse Kinsmann and Michael Neff, advised by Prof. Mark Claypool), and everyone touched every part of it. I worked across the build and the study. My main contribution was the **data analysis and charts**: turning per-race logs and survey responses into the performance and quality-of-experience results above, including most of the figures in the final report.
+
+## Limitations and what's next
+
+- We stopped at 225 ms; real cloud sessions can be worse.
+- Players asked to see how many rounds were left, and some wanted other input options (like WASD).
+- The natural next step is **predictive** assistance that scales its strength with the measured latency, instead of a fixed tick rate.
+
+The full method and results are in the [final report](https://web.cs.wpi.edu/~claypool/mqp/driving-assist-25/final-report.pdf) on [Prof. Claypool's site](https://web.cs.wpi.edu/~claypool/mqp/driving-assist-25/).
